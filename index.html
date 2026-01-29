@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandat Fashion</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card: #111827;
+            --soft: #1f2933;
+            --text: #e5e7eb;
+            --accent: #f59e0b;
+        }
+
+        body.light {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --soft: #f1f5f9;
+            --text: #020617;
+        }
+
+        * {
+            margin: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* LANDING PAGE */
+        .landing-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8') no-repeat center center/cover;
+            position: relative;
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .landing-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .landing-navbar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .landing-navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .landing-navbar .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .landing-navbar .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .landing-navbar .nav-links a:hover {
+            background: var(--soft);
+        }
+
+        .landing-content {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+            max-width: 50%;
+            padding-left: 20px;
+        }
+
+        .landing-content h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        .landing-content p {
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            text-align: justify;
+            animation: fadeInUp 1.5s ease-out 1s both;
+        }
+
+        .landing-content .cta-button {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            animation: fadeInUp 1.5s ease-out 1.5s both;
+        }
+
+        .landing-content .cta-button:hover {
+            background: #d97706;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .landing-footer {
+            position: relative;
+            z-index: 2;
+            background: var(--card);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            animation: slideInFromBottom 1s ease-out;
+        }
+
+        @keyframes slideInFromBottom {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .landing-footer .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .landing-footer .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .landing-footer .nav-links a:hover {
+            background: var(--soft);
+        }
+
+        /* HIDDEN CLASS */
+        .hidden {
+            display: none !important;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--card);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header b {
+            font-size: 18px;
+        }
+
+        header input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 12px;
+            border: none;
+        }
+
+        header button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            transition: margin-right 0.3s;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.cart-open .main-content {
+            margin-right: 320px;
+        }
+
+        /* BANNER */
+        .banner {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            padding: 26px;
+            color: #000;
+            margin: 14px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .banner h2 {
+            font-size: 22px;
+        }
+
+        .banner .home-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #000;
+            cursor: pointer;
+        }
+
+        /* KATEGORI */
+        .category {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 14px;
+        }
+
+        .category button {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: none;
+            background: var(--soft);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* PRODUK */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 12px;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            background: var(--accent);
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 6px;
+        }
+
+        /* KATEGORI PAGE */
+        .kategori-page {
+            padding: 14px;
+        }
+
+        .kategori-page .back-btn {
+            background: var(--soft);
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
+
+        .kategori-page .produk-detail {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .kategori-page .produk-detail img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .kategori-page .produk-detail select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        /* CART */
+        #cart {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 320px;
+            height: 100%;
+            background: var(--card);
+            padding: 14px;
+            transition: .3s;
+            z-index: 20;
+        }
+
+        #cart.show {
+            right: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            margin: 6px 0;
+        }
+
+        .cart-item button {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: var(--accent);
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        /* CHECKOUT MODAL */
+        .checkout-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+        }
+
+        .checkout-modal.show {
+            display: flex;
+        }
+
+        .checkout-modal .box {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .payment-options button {
+            padding: 10px;
+            border: none;
+            background: var(--soft);
+            color: var(--text);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* PRODUCT DETAIL MODAL */
+        .detail-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 25;
+        }
+
+        .detail-modal.show {
+            display: flex;
+        }
+
+        .detail-modal .box {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .detail-modal img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* ABOUT */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal .box {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .dev {
+            background: var(--soft);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 140px;
+        }
+
+        .dev:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .dev img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 6px;
+        }
+
+        .dev b {
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .dev small {
+            font-size: 10px;
+            opacity: 0.7;
+        }
+
+        /* BOTTOM NAV */
+        .nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--card);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .nav.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .nav button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        /* MEMBER MODAL */
+        .member-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 35;
+        }
+
+        .member-modal.show {
+            display: flex;
+        }
+
+        .member-modal .box {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .member-modal .menu-btn {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        /* RUN COUNTER */
+        .run-counter {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            font-size: 13px;
+            font-family: monospace;
+            color: #fff;
+            opacity: .85;
+        }
+
+        /* PRODUCT DETAIL PAGE - MENIRU SHOPEE */
+        /* Layout utama 2 kolom menggunakan Flexbox */
+        .product-detail-page {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg);
+            min-height: 100vh;
+        }
+
+        /* Kolom kiri: Galeri gambar */
+        .product-gallery {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Gambar utama produk */
+        .main-image {
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--soft);
+            margin-bottom: 10px;
+        }
+
+        /* Thumbnail gambar scrollable horizontal */
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            width: 100%;
+            max-width: 500px;
+            padding: 10px 0;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #ee4d2d; /* Warna oranye Shopee */
+        }
+
+        /* Video produk dengan ikon play */
+        .video-preview {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .video-preview::before {
+            content: '▶';
+            font-size: 50px;
+            color: #fff;
+            position: absolute;
+        }
+
+        /* Kolom kanan: Detail produk */
+        .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Judul produk */
+        .product-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        /* Rating bintang */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stars {
+            color: #ffd700; /* Warna emas untuk bintang */
+            font-size: 18px;
+        }
+
+        .rating-text {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        /* Harga produk */
+        .price-section {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .price-range {
+            font-size: 18px;
+            color: #ee4d2d; /* Merah Shopee
+                    .price-range {
+            font-size: 18px;
+            color: #ee4d2d; /* Merah Shopee */
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text);
+            opacity: 0.7;
+        }
+
+        .discount-badge {
+            background: #ee4d2d;
+            color: #fff;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .shipping-info {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .guarantee {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .guarantee-item {
+            background: var(--soft);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .color-variations {
+            display: flex;
+            gap: 10px;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .color-option img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .color-option:hover,
+        .color-option.selected {
+            border-color: #ee4d2d;
+            transform: scale(1.05);
+        }
+
+        .size-variations {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size-option {
+            padding: 8px 12px;
+            border: 1px solid var(--soft);
+            border-radius: 5px;
+            background: var(--card);
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .size-option:hover,
+        .size-option.selected {
+            background: #ee4d2d;
+            color: #fff;
+            border-color: #ee4d2d;
+        }
+
+        .size-option.disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            color: #666;
+        }
+
+        .quantity-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--soft);
+            background: var(--card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid var(--soft);
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .btn-primary {
+            background: #ee4d2d;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #d43d1a;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #ee4d2d;
+            border: 1px solid #ee4d2d;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #ee4d2d;
+            color: #fff;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: #ee4d2d;
+            transition: background 0.3s;
+        }
+
+        .favorite-btn:hover {
+            background: #ee4d2d;
+            color: #fff;
+        }
+
+        .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--card);
+        border: none;
+        padding: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        color: var(--text);
+        z-index: 10;
+        }
+
+.close-btn:hover {
+    background: var(--soft);
+}
+
+        /* RESPONSIVE */
+        @media (min-width: 768px) {
+            .product-detail-page {
+                flex-direction: row;
+            }
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .nav {
+                display: none;
+            }
+            .landing-content {
+                max-width: 40%;
+            }
+            .landing-navbar .nav-links,
+            .landing-footer .nav-links {
+                gap: 20px;
+            }
+            .dev-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            .dev {
+                height: 160px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .dev-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            .dev {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div class="landing-page" id="home">
+    <!-- RUN COUNTER -->
+    <div class="run-counter" id="runCounter">run: 1</div>
+    <!-- NAVBAR ATAS -->
+    <div class="landing-navbar">
+        <div class="logo">Sandat Fashion</div>
+        <div class="nav-links">
+            <a onclick="showHome()">Home</a>
+            <a onclick="showEtalase()">Etalase</a>
+            <a onclick="toggleAbout()">About</a>
+        </div>
+    </div>
+
+    <!-- KONTEN LANDING -->
+    <div class="landing-content">
+        <h1>Selamat Datang di Sandat Fashion</h1>
+        <p>Kami adalah toko fashion terpercaya yang menawarkan koleksi pakaian, sepatu, dan aksesori berkualitas tinggi dengan harga terjangkau. Temukan gaya Anda di sini dan nikmati pengalaman belanja yang menyenangkan dengan promo menarik setiap bulannya.</p>
+        <button class="cta-button" onclick="showEtalase()">Jelajahi Etalase</button>
+    </div>
+
+    <!-- NAVBAR BAWAH -->
+    <div class="landing-footer">
+        <div class="nav-links">
+            <a onclick="showHome()">Home</a>
+            <a onclick="showEtalase()">Etalase</a>
+            <a onclick="toggleAbout()">About</a>
+        </div>
+    </div>
+</div>
+
+<header class="hidden">
+    <b>Sandat Fashion</b>
+    <input id="search" placeholder="Cari di Sandat Fashion...">
+    <button onclick="toggleTheme()">🌗</button>
+    <button onclick="toggleCart()">🛒</button>
+</header>
+
+<div class="main-content hidden" id="etalase">
+    <div class="banner">
+        <button class="home-btn" onclick="showHome()">🏠</button>
+        <h2>Promo Akhir Bulan 🎉</h2>
+        <p>Diskon hingga 30% untuk produk pilihan</p>
+    </div>
+
+    <div class="category">
+        <button onclick="showKategori('all')">Semua</button>
+        <button onclick="showKategori('Baju')">Baju</button>
+        <button onclick="showKategori('Celana')">Celana</button>
+        <button onclick="showKategori('Sepatu')">Sepatu</button>
+        <button onclick="showKategori('Kaos Kaki')">Kaos Kaki</button>
+        <button onclick="showKategori('Topi')">Topi</button>
+        <button onclick="showKategori('Tas')">Tas</button>
+        <button onclick="showKategori('Jaket')">Jaket</button>
+    </div>
+
+    <div class="grid" id="produk"></div>
+</div>
+
+<!-- KATEGORI PAGE -->
+<div class="main-content hidden" id="kategoriPage">
+    <div class="kategori-page">
+        <button class="back-btn" onclick="backToEtalase()">← Kembali ke Etalase</button>
+        <h2 id="kategoriTitle"></h2>
+        <div id="kategoriProduk"></div>
+    </div>
+</div>
+
+<!-- PRODUCT DETAIL PAGE - MENIRU SHOPEE -->
+<div class="main-content hidden" id="productDetailPage">
+    <div class="product-detail-page">
+        <!-- Tambahkan tombol close di sini, di bagian atas halaman -->
+        <button class="close-btn" onclick="closeProductDetail()">✖ Kembali ke Etalase</button>
+        
+        <!-- Kolom kiri: Galeri gambar -->
+        <div class="product-gallery">
+            <img id="mainImage" class="main-image" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="Celana Jeans">
+            <div class="thumbnail-container">
+                <img class="thumbnail active" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=80" onclick="changeImage(this)">
+                <img class="thumbnail" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=80" onclick="changeImage(this)">
+                <img class="thumbnail" src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=80" onclick="changeImage(this)">
+                <img class="thumbnail" src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=80" onclick="changeImage(this)">
+            </div>
+            <div class="video-preview" onclick="playVideo()"></div>
+        </div>
+
+        <!-- Kolom kanan: Detail produk -->
+        <div class="product-info">
+            <h1 class="product-title">Celana Jeans Pria Washed Loose Pants Korean Style Oversize</h1>
+            <div class="rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-text">4.8 (1.234 penilaian) | 5.678 terjual</span>
+            </div>
+            <div class="price-section">
+                <div class="price-range" id="priceRange">Rp67.599 – Rp89.599</div>
+                <div class="original-price">Rp100.000</div>
+                <span class="discount-badge">-15%</span>
+            </div>
+            <div class="shipping-info">
+                <p>📍 Dikirim dari Jakarta</p>
+                <p>🚚 Estimasi tiba 2-3 hari</p>
+                <p>🎫 Voucher ongkir Rp10.000</p>
+            </div>
+            <div class="guarantee">
+                <div class="guarantee-item">Bebas Pengembalian</div>
+                <div class="guarantee-item">COD</div>
+                <div class="guarantee-item">Proteksi</div>
+            </div>
+            <div>
+                <h3>Warna</h3>
+                <div class="color-variations">
+                    <div class="color-option selected" data-color="Hitam" onclick="selectColor(this)">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=50" alt="Hitam">
+                    </div>
+                    <div class="color-option" data-color="Biru" onclick="selectColor(this)">
+                        <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=50" alt="Biru">
+                    </div>
+                    <div class="color-option" data-color="Light Blue" onclick="selectColor(this)">
+                        <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=50" alt="Light Blue">
+                    </div>
+                    <div class="color-option" data-color="Abu Grey" onclick="selectColor(this)">
+                        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=50" alt="Abu Grey">
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3>Ukuran</h3>
+                <div class="size-variations">
+                    <button class="size-option" data-size="27" onclick="selectSize(this)">27</button>
+                    <button class="size-option" data-size="28" onclick="selectSize(this)">28</button>
+                    <button class="size-option" data-size="29" onclick="selectSize(this)">29</button>
+                    <button class="size-option" data-size="30" onclick="selectSize(this)">30</button>
+                    <button class="size-option" data-size="31" onclick="selectSize(this)">31</button>
+                    <button class="size-option" data-size="32" onclick="selectSize(this)">32</button>
+                    <button class="size-option" data-size="33" onclick="selectSize(this)">33</button>
+                    <button class="size-option" data-size="34" onclick="selectSize(this)">34</button>
+                </div>
+            </div>
+            <div>
+                <h3>Kuantitas</h3>
+                <div class="quantity-section">
+                    <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                    <input class="quantity-input" id="quantity" value="1" readonly>
+                    <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="addToCartDetail()">Tambah ke Keranjang</button>
+                <button class="btn-secondary" onclick="buyNow()">Beli Sekarang</button>
+            </div>
+            <button class="favorite-btn" onclick="toggleFavorite()">❤️</button>
+        </div>
+    </div>
+</div>
+
+<!-- CART -->
+<div id="cart">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>Keranjang</h3>
+        <button onclick="toggleCart()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text)">✖</button>
+    </div>
+    <div id="cartList"></div>
+    <hr>
+    <b id="total">Total: Rp 0</b>
+    <button class="checkout-btn" onclick="openCheckout()">Checkout</button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+    <div class="box">
+        <h2>Pilih Metode Pembayaran</h2>
+        <div class="payment-options">
+            <button onclick="pay('Cash')">Cash</button>
+            <button onclick="pay('QRIS')">QRIS</button>
+            <button onclick="pay('Debit')">Debit</button>
+            <button onclick="pay('E-Wallet')">E-Wallet</button>
+        </div>
+        <button onclick="closeCheckout()">Batal</button>
+    </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="detail-modal" id="detailModal">
+    <div class="box">
+        <img id="detailImg" src="">
+        <h2 id="detailName"></h2>
+        <p id="detailDesc"></p>
+        <div class="price" id="detailPrice"></div>
+        <button onclick="addToCartFromDetail()">Tambah ke Keranjang</button>
+        <button onclick="closeDetail()">Tutup</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div class="modal" id="about">
+    <div class="box">
+        <h2>Tentang Kami - Sandat Fashion</h2>
+        <p>Website ini dikembangkan oleh tim developer kreatif yang berdedikasi untuk memberikan pengalaman belanja fashion terbaik.</p>
+        <div class="dev-grid">
+            <div class="dev">
+                <img src="https://i.pravatar.cc/150?1">
+                <b>Developer 1</b>
+                <small>Frontend Developer</small>
+            </div>
+            <div class="dev">
+                <img src="https://i.pravatar.cc/150?2">
+                <b>Developer 2</b>
+                <small>Backend Developer</small>
+            </div>
+            <div class="dev">
+                <img src="https://i.pravatar.cc/150?3">
+                <b>Developer 3</b>
+                <small>UI/UX Designer</small>
+            </div>
+            <div class="dev">
+                <img src="https://i.pravatar.cc/150?4">
+                <b>Developer 4</b>
+                <small>Database Administrator</small>
+            </div>
+            <div class="dev">
+                <img src="https://i.pravatar.cc/150?5">
+                <b>Developer 5</b>
+                <small>Quality Assurance</small>
+            </div>
+            <div class="dev">
+                <img src="https://i.pravatar.cc/150?6">
+                <b>Developer 6</b>
+                <small>Project Manager</small>
+            </div>
+        </div>
+        <br>
+        <button onclick="toggleAbout()">Tutup</button>
+    </div>
+</div>
+
+<!-- MEMBER MODAL -->
+<div class="member-modal" id="memberModal">
+    <div class="box">
+        <h2>Sandat Fashion</h2>
+        <p>Pilih jenis pelanggan untuk mendapatkan diskon terbaik!</p>
+        <div class="menu-btn">
+            <button class="btn" onclick="setMember(true)">Member</button>
+            <button class="btn-outline" onclick="setMember(false)">Non Member</button>
+        </div>
+    </div>
+</div>
+
+<!-- NAV -->
+<div class="nav hidden" id="bottomNav">
+    <button onclick="toggleAbout()">👥</button>
+    <button onclick="toggleCart()">🛒</button>
+</div>
+
+<script>
+    // ===== DATA PRODUK =====
+    let produk = [
+    { nama: "Baju Kasual", harga: 50000, kategori: "Baju", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300", desc: "Baju kasual nyaman untuk sehari-hari.", ukuran: ['S', 'M', 'L'] },
+    { nama: "Kaos Kaki Sport", harga: 15000, kategori: "Kaos Kaki", img: "https://cdn.phototourl.com/uploads/2026-01-28-fd821658-37e4-47a7-82ce-a20ece293a58.jpg", desc: "Kaos kaki sport anti-slip.", ukuran: ['S', 'M', 'L'] }, 
+    { nama: "Topi Baseball", harga: 20000, kategori: "Topi", img: "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=300", desc: "Topi baseball stylish.", ukuran: ['One Size'] }, 
+    { nama: "Tas Ransel", harga: 80000, kategori: "Tas", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300", desc: "Tas ransel multifungsi.", ukuran: ['One Size'] }, 
+    { nama: "Jaket Hoodie", harga: 120000, kategori: "Jaket", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300", desc: "Jaket hoodie hangat dan modis.", ukuran: ['S', 'M', 'L', 'XL'] }, 
+    { nama: "Baju Formal", harga: 70000, kategori: "Baju", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300", desc: "Baju formal untuk acara resmi.", ukuran: ['S', 'M', 'L', 'XL'] }, 
+    { nama: "Celana Chinos", harga: 90000, kategori: "Celana", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=300", desc: "Celana chinos elegan.", ukuran: ['S', 'M', 'L', 'XL'] }, 
+    { nama: "Sepatu Boots", harga: 250000, kategori: "Sepatu", img: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=300", desc: "Sepatu boots tahan lama.", ukuran: ['36', '37', '38', '39', '40', '41', '42'] } ];
+
+let cart = [];
+let isMember = false;
+let totalAkhir = 0;
+let ringkasan = "";
+let metode = "Cash";
+let currentFilter = "all";
+
+const rp = n => "Rp " + n.toLocaleString("id-ID");
+
+// ===== NAVIGASI =====
+function showHome() {
+    document.getElementById('home').classList.remove('hidden');
+    document.getElementById('etalase').classList.add('hidden');
+    document.getElementById('kategoriPage').classList.add('hidden');
+    document.getElementById('productDetailPage').classList.add('hidden');
+    document.querySelector('header').classList.add('hidden');
+    document.getElementById('bottomNav').classList.add('hidden');
+    document.getElementById('cart').classList.remove('show');
+    document.body.classList.remove('cart-open');
+}
+
+function showEtalase() {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('etalase').classList.remove('hidden');
+    document.getElementById('kategoriPage').classList.add('hidden');
+    document.getElementById('productDetailPage').classList.add('hidden');
+    document.querySelector('header').classList.remove('hidden');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    renderProduk();
+    // Hapus pemilihan member dari sini
+    // document.getElementById('memberModal').classList.add('show');
+}
+
+function showKategori(kat) {
+    document.getElementById('etalase').classList.add('hidden');
+    document.getElementById('kategoriPage').classList.remove('hidden');
+    document.getElementById('productDetailPage').classList.add('hidden');
+    document.getElementById('kategoriTitle').innerText = kat === 'all' ? 'Semua Produk' : `Kategori: ${kat}`;
+    renderKategoriProduk(kat);
+}
+
+function backToEtalase() {
+    document.getElementById('kategoriPage').classList.add('hidden');
+    document.getElementById('etalase').classList.remove('hidden');
+}
+
+function toggleAbout() {
+    document.getElementById('about').classList.toggle('show');
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('light');
+}
+
+function toggleCart() {
+    document.getElementById('cart').classList.toggle('show');
+    document.body.classList.toggle('cart-open');
+}
+
+// ===== PRODUK =====
+function renderProduk() {
+    let filtered = currentFilter === "all" ? produk : produk.filter(p => p.kategori === currentFilter);
+    document.getElementById('produk').innerHTML = filtered.map((p, i) => `
+        <div class="card" onclick="openDetail(${i})">
+            <img src="${p.img}" alt="${p.nama}">
+            <div class="info">
+                <b>${p.nama}</b>
+                <div class="price">${rp(p.harga)}</div>
+                <button onclick="event.stopPropagation(); addToCart(${i})">Tambah ke Keranjang</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderKategoriProduk(kat) {
+    let filtered = kat === "all" ? produk : produk.filter(p => p.kategori === kat);
+    document.getElementById('kategoriProduk').innerHTML = filtered.map((p, i) => `
+        <div class="produk-detail">
+            <img src="${p.img}" alt="${p.nama}">
+            <h3>${p.nama}</h3>
+            <p>${p.desc}</p>
+            <div class="price">${rp(p.harga)}</div>
+            <select id="ukuran-${produk.indexOf(p)}">
+                ${p.ukuran.map(u => `<option value="${u}">${u}</option>`).join('')}
+            </select>
+            <button onclick="addToCartKategori(${produk.indexOf(p)})">Tambah ke Keranjang</button>
+        </div>
+    `).join('');
+}
+
+function filter(kat) {
+    currentFilter = kat;
+    renderProduk();
+}
+
+function openDetail(i) {
+    // Alihkan ke halaman detail produk baru
+    showProductDetail();
+}
+
+function closeDetail() {
+    document.getElementById('detailModal').classList.remove('show');
+}
+
+function addToCart(i) {
+    let p = produk[i];
+    let existing = cart.find(c => c.nama === p.nama && c.ukuran === 'Default');
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ ...p, qty: 1, ukuran: 'Default' });
+    }
+    updateCart();
+}
+
+function addToCartKategori(i) {
+    let p = produk[i];
+    let ukuran = document.getElementById(`ukuran-${i}`).value;
+    let existing = cart.find(c => c.nama === p.nama && c.ukuran === ukuran);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ ...p, qty: 1, ukuran });
+    }
+    updateCart();
+}
+
+function addToCartFromDetail() {
+    let nama = document.getElementById('detailName').innerText;
+    let i = produk.findIndex(p => p.nama === nama);
+    addToCart(i);
+    closeDetail();
+}
+
+function updateCart() {
+    document.getElementById('cartList').innerHTML = cart.map((c, i) => `
+        <div class="cart-item">
+            <span>${c.nama} (${c.ukuran}) x${c.qty}</span>
+            <span>${rp(c.harga * c.qty)}</span>
+            <button onclick="changeQty(${i}, -1)">-</button>
+            <button onclick="changeQty(${i}, 1)">+</button>
+            <button onclick="removeFromCart(${i})">🗑</button>
+        </div>
+    `).join('');
+    let total = cart.reduce((sum, c) => sum + c.harga * c.qty, 0);
+    document.getElementById('total').innerText = `Total: ${rp(total)}`;
+}
+
+function changeQty(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) {
+        cart.splice(i, 1);
+    }
+    updateCart();
+}
+
+function removeFromCart(i) {
+    cart.splice(i, 1);
+    updateCart();
+}
+
+// ===== CHECKOUT =====
+function openCheckout() {
+    if (cart.length === 0) {
+        alert("Keranjang kosong!");
+        return;
+    }
+    if (!isMember) {
+        document.getElementById('memberModal').classList.add('show');
+        return;
+    }
+    document.getElementById('checkoutModal').classList.add('show');
+}
+
+function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('show');
+}
+
+function pay(method) {
+    metode = method;
+    prosesCheckout();
+}
+
+function prosesCheckout() {
+    let subtotal = cart.reduce((sum, c) => sum + c.harga * c.qty, 0);
+    ringkasan = cart.map(c => `${c.nama} (${c.ukuran}) x${c.qty} : ${rp(c.harga * c.qty)}`).join('<br>');
+
+    // Diskon berdasarkan qty per item (seperti codingan 2)
+    let diskonItem = 0;
+    cart.forEach(c => {
+        if (c.kategori === 'Baju' && c.qty >= 5) diskonItem += c.harga * c.qty * 0.15;
+        if (c.kategori === 'Celana' && c.qty >= 4) diskonItem += c.harga * c.qty * 0.10;
+        if (c.kategori === 'Kaos Kaki' && c.qty >= 7) diskonItem += c.harga * c.qty * 0.25;
+        if (c.kategori === 'Sepatu' && c.qty >= 3) diskonItem += c.harga * c.qty * 0.20;
+    });
+    subtotal -= diskonItem;
+
+    if (isMember) subtotal -= subtotal * 0.10;
+
+    let diskonTambahan = subtotal >= 1000000 ? subtotal * 0.25 : subtotal >= 500000 ? subtotal * 0.20 : 0;
+    totalAkhir = subtotal - diskonTambahan;
+
+    ringkasan += `<hr>Subtotal: ${rp(subtotal)}<br>Diskon Tambahan: ${rp(diskonTambahan)}<br>Total: ${rp(totalAkhir)}`;
+
+    // Simulasi pembayaran
+    if (metode === 'Cash') {
+        let bayar = prompt(`Total: ${rp(totalAkhir)}\nMasukkan jumlah uang:`);
+        if (bayar && parseInt(bayar.replace(/\D/g, '')) >= totalAkhir) {
+            alert(`Pembayaran berhasil!\nKembali: ${rp(parseInt(bayar.replace(/\D/g, '')) - totalAkhir)}`);
+            cart = [];
+            updateCart();
+            closeCheckout();
+        } else {
+            alert("Uang kurang!");
+        }
+    } else {
+        alert(`Pembayaran via ${metode} berhasil!`);
+        cart = [];
+        updateCart();
+        closeCheckout();
+    }
+}
+
+// ===== MEMBER =====
+function setMember(member) {
+    isMember = member;
+    document.getElementById('memberModal').classList.remove('show');
+    // Jika belum di checkout, lanjut ke checkout
+    if (!document.getElementById('checkoutModal').classList.contains('show')) {
+        openCheckout();
+    }
+}
+
+// ===== SEARCH =====
+document.getElementById('search').addEventListener('input', function() {
+    let query = this.value.toLowerCase();
+    let filtered = produk.filter(p => p.nama.toLowerCase().includes(query));
+    document.getElementById('produk').innerHTML = filtered.map((p, i) => `
+        <div class="card" onclick="openDetail(${produk.indexOf(p)})">
+            <img src="${p.img}" alt="${p.nama}">
+            <div class="info">
+                <b>${p.nama}</b>
+                <div class="price">${rp(p.harga)}</div>
+                <button onclick="event.stopPropagation(); addToCart(${produk.indexOf(p)})">Tambah ke Keranjang</button>
+            </div>
+        </div>
+    `).join('');
+});
+
+// ===== RUN COUNTER =====
+let run = localStorage.getItem("sandat_run") || 0;
+run++;
+localStorage.setItem("sandat_run", run);
+document.getElementById("runCounter").innerText = "run: " + run;
+
+// ===== PRODUCT DETAIL PAGE FUNCTIONS =====
+let selectedColor = 'Hitam';
+let selectedSize = null;
+let quantity = 1;
+let isFavorite = false;
+
+// Fungsi untuk menampilkan halaman detail produk
+function showProductDetail() {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('etalase').classList.add('hidden');
+    document.getElementById('kategoriPage').classList.add('hidden');
+    document.getElementById('productDetailPage').classList.remove('hidden');
+    document.querySelector('header').classList.remove('hidden');
+    document.getElementById('bottomNav').classList.remove('hidden');
+}
+
+// Fungsi untuk mengubah gambar utama saat thumbnail diklik
+function changeImage(thumbnail) {
+    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+    thumbnail.classList.add('active');
+    document.getElementById('mainImage').src = thumbnail.src.replace('w=80', 'w=500');
+}
+
+// Fungsi untuk memutar video (simulasi)
+function playVideo() {
+    alert('Video produk sedang diputar!');
+}
+
+// Fungsi untuk memilih warna
+function selectColor(option) {
+    document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+    option.classList.add('selected');
+    selectedColor = option.dataset.color;
+    updatePrice();
+}
+
+// Fungsi untuk memilih ukuran
+function selectSize(option) {
+    document.querySelectorAll('.size-option').forEach(o => o.classList.remove('selected'));
+    option.classList.add('selected');
+    selectedSize = option.dataset.size;
+    updatePrice();
+}
+
+// Fungsi untuk mengubah kuantitas
+function changeQuantity(delta) {
+    quantity += delta;
+    if (quantity < 1) quantity = 1;
+    document.getElementById('quantity').value = quantity;
+}
+
+// Fungsi untuk update harga berdasarkan variasi (simulasi)
+function updatePrice() {
+    let basePrice = 67599;
+    let priceRange = 'Rp67.599 – Rp89.599';
+    if (selectedSize) {
+        // Simulasi harga berdasarkan ukuran
+        let sizeMultiplier = { '27': 1, '28': 1.05, '29': 1.1, '30': 1.15, '31': 1.2, '32': 1.25, '33': 1.3, '34': 1.35 };
+        let newPrice = basePrice * (sizeMultiplier[selectedSize] || 1);
+        priceRange = `Rp${Math.round(newPrice).toLocaleString('id-ID')} – Rp${Math.round(newPrice * 1.33).toLocaleString('id-ID')}`;
+    }
+    document.getElementById('priceRange').innerText = priceRange;
+}
+
+// Fungsi untuk menambah ke keranjang dari detail
+function addToCartDetail() {
+    if (!selectedSize) {
+        alert('Pilih ukuran terlebih dahulu!');
+        return;
+    }
+    let item = {
+        nama: 'Celana Jeans Pria Washed Loose Pants Korean Style Oversize',
+        harga: 67599, // Harga dasar
+        kategori: 'Celana',
+        qty: quantity,
+        ukuran: selectedSize,
+        warna: selectedColor
+    };
+    let existing = cart.find(c => c.nama === item.nama && c.ukuran === selectedSize && c.warna === selectedColor);
+    if (existing) {
+        existing.qty += quantity;
+    } else {
+        cart.push(item);
+    }
+    updateCart();
+    alert('Produk ditambahkan ke keranjang!');
+}
+
+// Fungsi untuk beli sekarang
+function buyNow() {
+    if (!selectedSize) {
+        alert('Pilih ukuran terlebih dahulu!');
+        return;
+    }
+    addToCartDetail();
+    openCheckout();
+}
+
+// Fungsi untuk toggle favorit
+function toggleFavorite() {
+    isFavorite = !isFavorite;
+    let btn = document.querySelector('.favorite-btn');
+    btn.innerText = isFavorite ? '❤️' : '🤍';
+    alert(isFavorite ? 'Ditambahkan ke favorit!' : 'Dihapus dari favorit!');
+}
+// Fungsi untuk menutup halaman detail produk dan kembali ke etalase
+function closeProductDetail() {
+    showEtalase();
+}
+</script>
+</body>
+</html>
